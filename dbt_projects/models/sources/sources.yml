@@ -1,0 +1,14 @@
+#we should create each source per schema
+
+
+
+sources:
+  - name: source # this is the source_name
+    database: dbt_tutorial_dev
+    schema : source
+    tables:
+      - name: fact_sales # this is the table_name
+      - name: dim_date
+      - name: dim_store
+      - name: dim_product
+      - name: dim_customer
