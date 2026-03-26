@@ -1,10 +1,32 @@
 version: 2
 
 models:
-  - name:  bronze_date #  Must match the filename of a model -- including case sensitivity.
+  - name:  bronze_product #  Must match the filename of a model -- including case sensitivity.
     config:
       materialized : view 
 
-  - name: bronze_product
+  - name: bronze_sales
     config:
-      materialized: view
+      - name : sales_id
+        data_tests:
+            - unique
+            - not_null
+        -name : gross_amount
+         data_tests :
+            -generic_non_negative
+
+  - name: bronze_store
+    config:
+      - name : store_sk
+        data_tests:
+            - unique
+             - not_null
+      - name : country
+        data_tests:
+        - accepted values:
+            arguments :
+                values : ['US','Canada','Mexico']
+            config:
+                severity:warn 
+
+
